@@ -45,7 +45,7 @@ exam-archive/
 
 - **목록**: EBSi 기출문제 다운로드 (`https://www.ebsi.co.kr/ebs/xip/xipc/previousPaperList.ebs`, 공개·비로그인)
   - 내부 AJAX: `POST /ebs/xip/xipc/previousPaperListAjax.ajax` (targetCd `D100`=고1, `D200`=고2, `D300`=고3 / yearList / monthList)
-  - 1993~2020년을 훑어 보면 **2006년이 가장 이른 해**입니다. 2005년 이전은 목록이 비어 있습니다(2026-12-11 확인).
+  - 1993년까지 거슬러 확인한 결과 **2006년이 가장 이른 해**입니다(1993~2005년은 3개 학년 × 모든 달이 0건, 2026-12-11 확인).
 - **파일**: `https://wdown.ebsi.co.kr/W61001/01exam` + 목록이 알려주는 경로
   - `Content-Type: application/pdf | image/png | image/jpeg | audio/mpeg | application/zip`, `Access-Control-Allow-Origin: *`, 쿠키·로그인 불필요
 - **출제 기관**: 수능·모의평가 = 한국교육과정평가원, 전국연합학력평가 = 시·도교육청(서울·경기·인천·부산 순환). 문제지 게시는 EBSi가 담당합니다.
