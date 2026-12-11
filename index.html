@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>수능·모의고사 기출문제 다운로드 | 2021~2026년 시행 문제지·정답·해설</title>
+<meta name="description" content="2022학년도(2021년 시행)부터 2027학년도(2026년 시행)까지 통합 수능 체제의 수능·모의평가·전국연합학력평가 기출문제를 연도 → 학년 → 시행월 → 과목 순서로 찾아 문제지·정답·해설·듣기 파일을 로그인 없이 바로 내려받는 사이트.">
+<meta name="theme-color" content="#1b2a6b">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%232f57e8'/%3E%3Ctext x='50' y='70' font-size='58' text-anchor='middle'%3E%F0%9F%93%9D%3C/text%3E%3C/svg%3E">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="기출문제">
+<style>
+:root{
+  --bg:#f4f6fb; --card:#fff; --ink:#0e1729; --ink2:#475569; --ink3:#8a97ab;
+  --line:#e3e8f0; --brand:#2f57e8; --brand2:#6d4ce8; --brand-soft:#eef2ff;
+  --hak:#2563eb; --mo:#7c3aed; --su:#e11d48;
+  --ok:#0f9d58; --warn:#b45309;
+  --radius:18px; --shadow:0 1px 2px rgba(14,23,41,.04),0 10px 28px -16px rgba(14,23,41,.28);
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard","Malgun Gothic","Segoe UI",Roboto,sans-serif;
+  -webkit-font-smoothing:antialiased;line-height:1.5;padding-bottom:48px;
+  -webkit-text-size-adjust:100%;word-break:keep-all;overflow-wrap:break-word}
+a{color:var(--brand);text-decoration:none}
+button{font-family:inherit}
+.wrap{max-width:1040px;margin:0 auto;padding:0 16px}
+.hidden{display:none!important}
+
+/* header */
+header.top{background:linear-gradient(135deg,#101f52 0%,#2f57e8 56%,#6d4ce8 100%);color:#fff;padding:24px 0 22px;position:relative;overflow:hidden}
+header.top::after{content:"";position:absolute;right:-70px;top:-90px;width:300px;height:300px;border-radius:50%;background:rgba(255,255,255,.09)}
+header.top::before{content:"";position:absolute;left:-40px;bottom:-120px;width:220px;height:220px;border-radius:50%;background:rgba(255,255,255,.06)}
+header.top .hrow{display:flex;align-items:center;gap:9px;position:relative}
+header.top .em{font-size:22px;line-height:1}
+header.top h1{margin:0;font-size:clamp(19px,4.2vw,26px);letter-spacing:-.025em;font-weight:800}
+header.top.compact{padding:16px 0 14px}
+header.top.compact .sub{display:none}
+header.top.compact h1{font-size:clamp(17px,3.8vw,22px)}
+header.top .sub{margin:8px 0 0;font-size:13px;opacity:.93;position:relative;max-width:46em;line-height:1.6}
+.badge-row{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px;position:relative}
+.badge{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.28);padding:4px 10px;border-radius:999px;font-size:11.5px;font-weight:600}
+
+/* stepper */
+.stepsbar{position:sticky;top:0;z-index:30;background:rgba(244,246,251,.95);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.steps{display:flex;align-items:center;gap:4px;overflow-x:auto;padding:9px 0;scrollbar-width:none}
+.steps::-webkit-scrollbar{display:none}
+.step{display:flex;align-items:center;gap:6px;border:1px solid var(--line);background:#fff;color:var(--ink3);
+  border-radius:999px;padding:7px 12px 7px 8px;font-size:12px;font-weight:700;cursor:pointer;white-space:nowrap;flex:0 0 auto;min-height:38px}
+.step .n{width:18px;height:18px;border-radius:50%;background:#eef2f7;color:var(--ink3);display:flex;align-items:center;justify-content:center;font-size:10.5px;font-weight:800}
+.step.done{color:var(--ink2);border-color:#c7d2fe;background:#f7f9ff}
+.step.done .n{background:#dce5ff;color:#2b46bd}
+.step.on{color:#fff;background:var(--brand);border-color:var(--brand);box-shadow:0 5px 14px -6px rgba(47,87,232,.8)}
+.step.on .n{background:rgba(255,255,255,.26);color:#fff}
+.step.dim{opacity:.45;cursor:default}
+.step-arrow{color:#cbd5e1;font-size:11px;flex:0 0 auto}
+
+/* sections */
+section{margin-top:18px}
+.sec-h{display:flex;align-items:flex-end;justify-content:space-between;gap:10px;margin:0 0 12px;flex-wrap:wrap}
+.sec-h h2{margin:0;font-size:17px;letter-spacing:-.02em;font-weight:800}
+.sec-h h2 .k{color:var(--brand)}
+.sec-h .sub{font-size:12px;color:var(--ink3);font-weight:500}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}
+.pad{padding:16px}
+.back{border:1px solid var(--line);background:#fff;border-radius:11px;padding:8px 11px;font-size:12px;font-weight:700;color:var(--ink2);cursor:pointer;min-height:40px;white-space:nowrap}
+.back:hover{border-color:#c7d2fe;color:var(--brand)}
+.hint{font-size:12px;color:var(--ink3);line-height:1.65}
+
+/* year / grade / month cards */
+.grid-cards{display:grid;gap:9px;grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}
+.pick{position:relative;text-align:left;border:1.5px solid var(--line);background:#fff;border-radius:15px;padding:13px 14px;cursor:pointer;
+  transition:border-color .15s,transform .12s,box-shadow .15s;min-height:70px;display:flex;flex-direction:column;gap:3px;justify-content:center}
+.pick:hover{border-color:#b9c8f8;transform:translateY(-1px);box-shadow:0 8px 20px -14px rgba(14,23,41,.35)}
+.pick .big{font-size:18.5px;font-weight:800;letter-spacing:-.03em;display:flex;align-items:center;gap:6px}
+.pick .mid{font-size:12px;color:var(--ink2);font-weight:600}
+.pick .meta{font-size:11px;color:var(--ink3);font-weight:600}
+.pick.sel{border-color:var(--brand);box-shadow:0 0 0 3px rgba(47,87,232,.12)}
+.pick .tick{position:absolute;right:9px;top:9px;width:17px;height:17px;border-radius:50%;background:var(--brand);color:#fff;font-size:10px;display:none;align-items:center;justify-content:center;font-weight:800}
+.pick.sel .tick{display:flex}
+
+/* type pill */
+.tp{display:inline-flex;align-items:center;font-size:10.5px;font-weight:800;padding:2px 7px;border-radius:999px;letter-spacing:-.01em}
+.tp.학평{color:#1d4ed8;background:#e6edff}
+.tp.모평{color:#6d28d9;background:#efe8ff}
+.tp.수능{color:#be123c;background:#ffe4ea}
+
+/* exam head */
+.examhead{display:flex;gap:12px;align-items:flex-start;justify-content:space-between;flex-wrap:wrap}
+.examhead h2{margin:5px 0 4px;font-size:18px;letter-spacing:-.03em;line-height:1.35}
+.eh-meta{font-size:12px;color:var(--ink2);display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center}
+.eh-meta b{font-weight:700;color:var(--ink)}
+.mini{border:1px solid var(--line);border-radius:10px;padding:7px 10px;font-size:11.5px;font-weight:700;color:var(--ink2);white-space:nowrap;min-height:36px;display:inline-flex;align-items:center;gap:4px}
+.mini:hover{border-color:#c7d2fe;color:var(--brand)}
+.note{font-size:11.5px;color:var(--warn);background:#fff8ec;border:1px solid #f6e2bf;border-radius:9px;padding:5px 9px;margin-top:8px}
+
+/* tabs */
+.tabs{display:flex;gap:6px;overflow-x:auto;padding:2px 0 10px;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tab{border:1px solid var(--line);background:#fff;color:var(--ink2);border-radius:999px;padding:8px 13px;font-size:12.5px;font-weight:700;
+  cursor:pointer;white-space:nowrap;flex:0 0 auto;min-height:40px;display:inline-flex;align-items:center;gap:5px}
+.tab .c{font-size:10.5px;color:var(--ink3);font-weight:700}
+.tab:hover{border-color:#b9c8f8;color:var(--brand)}
+.tab.on{background:var(--ink);border-color:var(--ink);color:#fff}
+.tab.on .c{color:rgba(255,255,255,.7)}
+
+/* form toggle */
+.formbar{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-bottom:10px}
+.fb{border:1px solid var(--line);background:#fff;border-radius:9px;padding:6px 11px;font-size:12px;font-weight:700;color:var(--ink2);cursor:pointer;min-height:36px}
+.fb.on{background:var(--brand-soft);border-color:#b9c8f8;color:var(--brand)}
+
+/* rows */
+.row{display:flex;align-items:center;gap:8px 10px;padding:7px 12px;border-top:1px solid #f1f4f9;flex-wrap:wrap;min-height:54px}
+.row:first-child{border-top:0}
+.row .nmwrap{flex:0 1 auto;min-width:96px;display:flex;align-items:baseline;gap:6px;flex-wrap:wrap}
+.row .nm{font-size:14px;font-weight:700;letter-spacing:-.02em}
+.row .areatag{font-size:10.5px;font-weight:700;color:var(--ink3);background:#f2f5fa;border-radius:6px;padding:1px 6px}
+.row .form{font-size:10.5px;font-weight:800;color:#475569;background:#eef1f6;border-radius:6px;padding:1px 6px}
+.row .form.짝{color:#9a3412;background:#ffeee3}
+.btns{display:flex;gap:6px;flex-wrap:wrap;flex:1 1 auto;justify-content:flex-end}
+.dl{display:inline-flex;align-items:center;gap:4px;border:1.5px solid var(--line);background:#fff;color:var(--ink2);
+  border-radius:10px;padding:8px 10px;font-size:12px;font-weight:700;min-height:38px;line-height:1;white-space:nowrap}
+.dl:hover{border-color:#b9c8f8;color:var(--brand);background:#fbfcff}
+.dl.p{background:var(--brand);border-color:var(--brand);color:#fff;box-shadow:0 4px 12px -7px rgba(47,87,232,.9)}
+.dl.p:hover{background:#2848cf;border-color:#2848cf;color:#fff}
+.dl .i{font-size:11px;opacity:.9}
+.dl.off{border-style:dashed;color:#b6bfcd;background:#fafbfd;cursor:default}
+.dl.off:hover{border-color:var(--line);color:#b6bfcd;background:#fafbfd}
+.listhead{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;padding:2px 2px 10px}
+.qbox{position:relative;flex:1 1 200px;max-width:300px}
+.qbox input{width:100%;padding:9px 12px 9px 32px;border-radius:10px;border:1.5px solid var(--line);background:#fff;font-size:13px;font-family:inherit;outline:none}
+.qbox input:focus{border-color:var(--brand);box-shadow:0 0 0 3px rgba(47,87,232,.1)}
+.qbox .ic{position:absolute;left:10px;top:50%;transform:translateY(-50%);font-size:12px;color:var(--ink3)}
+.count-txt{font-size:11.5px;color:var(--ink3);font-weight:600}
+.empty{padding:26px 14px;text-align:center;color:var(--ink3);font-size:13px}
+
+/* quick links */
+.quick{display:flex;gap:7px;flex-wrap:wrap;margin-top:4px}
+.qa{display:inline-flex;align-items:center;gap:6px;border:1.5px solid var(--line);background:#fff;border-radius:11px;padding:8px 11px;font-size:12px;font-weight:700;color:var(--ink2);min-height:40px}
+.qa:hover{border-color:#b9c8f8;color:var(--brand);background:#fbfcff}
+
+footer{margin-top:26px;padding-top:16px;border-top:1px solid var(--line);font-size:11.5px;color:var(--ink3);line-height:1.75}
+footer b{color:var(--ink2)}
+
+@media (max-width:560px){
+  .grid-cards{grid-template-columns:repeat(2,1fr);gap:7px}
+  .pick{padding:11px 11px;min-height:64px;gap:2px}
+  .pick .big{font-size:15.5px}
+  .pick .mid{font-size:11px}
+  .pick .meta{font-size:10px}
+  .row{padding:9px 10px;gap:6px 8px}
+  .row .nm{font-size:13.5px}
+  .row .nmwrap{flex:1 1 100%;min-width:0;gap:5px}
+  .btns{gap:5px;flex:1 1 100%;justify-content:stretch}
+  .dl{flex:1 1 0;min-width:0;justify-content:center;padding:8px 4px;font-size:11.5px;min-height:38px}
+  .examhead h2{font-size:16.5px}
+  .steps{gap:3px}
+  .step{padding:6px 10px 6px 6px;font-size:11.5px}
+}
+@media (min-width:900px){
+  .grid-cards{grid-template-columns:repeat(3,1fr)}
+  #rows{display:grid;grid-template-columns:1fr 1fr}
+  #rows .row{border-top:0;border-bottom:1px solid #f1f4f9;min-height:52px}
+  #rows .row:nth-child(odd){border-right:1px solid #f1f4f9}
+  #rows .row:nth-last-child(-n+2){border-bottom:0}
+  #rows .row:nth-child(even) .nmwrap{padding-left:2px}
+}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <div class="hrow"><span class="em">📝</span><h1>수능·모의고사 기출문제 다운로드</h1></div>
+    <p class="sub">2022학년도(2021년 시행)부터 2027학년도(2026년 시행)까지 — 통합 수능 체제의 수능·모의평가·전국연합학력평가를 <b>연도 → 학년 → 시행월 → 과목</b> 순서로 골라 문제지·정답·해설·듣기 파일을 바로 받으세요.</p>
+    <div class="badge-row">
+      <span class="badge">로그인·회원가입 없이</span>
+      <span class="badge">문제지 PDF · 정답 · 해설</span>
+      <span class="badge">영어 듣기 MP3·대본</span>
+      <span class="badge" id="topStat">불러오는 중…</span>
+    </div>
+  </div>
+</header>
+
+<div class="stepsbar">
+  <div class="wrap">
+    <div class="steps" id="steps">
+      <button class="step on" data-go="1"><span class="n">1</span>연도</button>
+      <span class="step-arrow">›</span>
+      <button class="step dim" data-go="2"><span class="n">2</span>학년</button>
+      <span class="step-arrow">›</span>
+      <button class="step dim" data-go="3"><span class="n">3</span>시행월</button>
+      <span class="step-arrow">›</span>
+      <button class="step dim" data-go="4"><span class="n">4</span>과목 다운로드</button>
+    </div>
+  </div>
+</div>
+
+<main class="wrap">
+
+  <section id="step1">
+    <div class="sec-h">
+      <h2><span class="k">1.</span> 어느 해에 시행된 시험인가요?</h2>
+      <span class="sub">2021년 시행 = 2022학년도 수능부터</span>
+    </div>
+    <div class="grid-cards" id="yearGrid"></div>
+    <p class="hint" style="margin-top:12px">수능은 그 해 11월에 시행되어 다음 학년도 시험이 됩니다. 예를 들어 2026년 11월 수능은 <b>2027학년도</b> 수능입니다.</p>
+  </section>
+
+  <section id="step2" class="hidden">
+    <div class="sec-h">
+      <h2><span class="k">2.</span> 몇 학년 시험인가요?</h2>
+      <button class="back" data-go="1">← 연도 다시 고르기</button>
+    </div>
+    <div class="grid-cards" id="gradeGrid"></div>
+    <p class="hint" style="margin-top:12px">고3은 6월·9월 <b>모의평가</b>(평가원)와 11월 <b>수능</b>이 있고, 고1·고2는 시·도교육청 주관 <b>전국연합학력평가</b>가 있습니다.</p>
+  </section>
+
+  <section id="step3" class="hidden">
+    <div class="sec-h">
+      <h2><span class="k">3.</span> 어느 달에 시행된 시험인가요?</h2>
+      <button class="back" data-go="2">← 학년 다시 고르기</button>
+    </div>
+    <div class="grid-cards" id="monthGrid"></div>
+    <p class="hint" style="margin-top:12px">연도마다 실제로 시행된 달만 나옵니다. 학사일정에 따라 4월이 5월로, 11월이 12월로 옮겨진 해도 있습니다.</p>
+  </section>
+
+  <section id="step4" class="hidden">
+    <div class="sec-h">
+      <h2><span class="k">4.</span> 과목을 골라 내려받으세요</h2>
+      <button class="back" data-go="3">← 시행월 다시 고르기</button>
+    </div>
+    <div class="card pad" id="examCard"></div>
+  </section>
+
+  <section id="quickSec">
+    <div class="sec-h"><h2>바로 가기</h2><span class="sub">최근 시험으로 한 번에</span></div>
+    <div class="quick" id="quick"></div>
+  </section>
+
+  <footer>
+    <p><b>자료 출처</b> — 모든 문제지·정답·해설·듣기 파일은 EBSi 기출문제 자료실이 공개 배포하는 원본 파일(<code>wdown.ebsi.co.kr</code>)로 연결됩니다. 수능·모의평가는 한국교육과정평가원, 전국연합학력평가는 시·도교육청이 출제하며, EBSi가 문제지를 게시합니다.</p>
+    <p><b>링크 상태</b> — 전체 <span id="verifyStat">6,008</span>개 파일을 2026년 12월 11일 하나씩 직접 요청해, 로그인 없이 열리는 것을 확인했습니다. 원본에 파일이 없는 2건은 목록에서 뺐습니다.</p>
+    <p><b>저작권</b> — 문제지 저작권은 한국교육과정평가원과 시·도교육청에 있습니다. 개인 학습용으로만 사용하고, 무단 복제·배포·판매는 하지 마세요.</p>
+  </footer>
+</main>
+
+<script>
+const WD = "https://wdown.ebsi.co.kr/W61001/01exam";
+const AREA_NAME = {국어:"국어",수학:"수학",영어:"영어",한국사:"한국사",사탐:"사회탐구",과탐:"과학탐구",직탐:"직업탐구","제2외국어":"제2외국어·한문"};
+const AREA_ORDER = ["국어","수학","영어","한국사","사탐","과탐","직탐","제2외국어"];
+const FILE_LABEL = {P:"문제지",J:"정답",H:"해설",R:"듣기",D:"대본"};
+const FILE_ICON = {P:"📄",J:"✅",H:"💡",R:"🎧",D:"📝"};
+
+let IDX = null, LOADED = {};      // year -> data
+let S = {step:1, year:null, grade:null, month:null};
+let area = "전체", form = "홀수", q = "";
+let hashLock = false;
+
+const $ = s => document.querySelector(s);
+const el = (t,c,h) => { const e=document.createElement(t); if(c)e.className=c; if(h!=null)e.innerHTML=h; return e; };
+const esc = s => String(s).replace(/[&<>"]/g, m => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[m]));
+const nf = n => n.toLocaleString("ko-KR");
+const dstr = d => { if(!d) return ""; const [y,m,dd]=d.split("-"); return `${y}.${+m}.${+dd}`; };
+const wd = d => { if(!d) return ""; const w=["일","월","화","수","목","금","토"][new Date(d+"T00:00:00").getDay()]; return `(${w})`; };
+
+/* ---------- 데이터 ---------- */
+async function loadIndex(){
+  const r = await fetch("data/index.json", {cache:"no-cache"});
+  IDX = await r.json();
+  $("#topStat").textContent = `시험 ${IDX.examCount}회 · 파일 ${nf(IDX.fileCount)}개`;
+  $("#verifyStat").textContent = nf(IDX.fileCount);
+  renderYears();
+  renderQuick();
+}
+function loadYear(y){
+  if(LOADED[y]) return Promise.resolve(LOADED[y]);
+  return fetch(`data/${y}.json`, {cache:"no-cache"}).then(r=>r.json()).then(d=>{ LOADED[y]=d; return d; });
+}
+const yearObj = y => IDX.years.find(v=>v.year===y);
+const examMeta = id => { for(const y of IDX.years) for(const g in y.grades) { const e=y.grades[g].find(x=>x.id===id); if(e) return {...e, year:y.year, grade:g}; } return null; };
+const examFull = id => { const d=LOADED[S.year]; return d && d.exams.find(e=>e.id===id); };
+
+/* ---------- 스텝 UI ---------- */
+function setStep(n){
+  S.step = n;
+  ["step1","step2","step3","step4"].forEach((id,i)=> $("#"+id).classList.toggle("hidden", i+1!==n));
+  document.querySelectorAll("#steps .step").forEach((b,i)=>{
+    const k=i+1; b.classList.toggle("on", k===n);
+    b.classList.toggle("done", k<n);
+    b.classList.toggle("dim", k>n);
+  });
+  $("#quickSec").classList.toggle("hidden", n===4);
+  document.querySelector("header.top").classList.toggle("compact", n>1);
+  window.scrollTo({top:0,behavior:"smooth"});
+  syncHash();
+}
+function syncHash(){
+  if(hashLock) return;
+  let h = "";
+  if(S.step>=1 && S.year) h = `#${S.year}`;
+  if(S.step>=2 && S.grade) h += `/${encodeURIComponent(S.grade)}`;
+  if(S.step>=3 && S.month) h += `/${S.month}`;
+  if(S.step===1) h = "";
+  history.replaceState(null,"", location.pathname + location.search + h);
+}
+function renderYears(){
+  const g = $("#yearGrid"); g.innerHTML="";
+  IDX.years.forEach(y=>{
+    const cnt = Object.values(y.grades).reduce((a,b)=>a+b.length,0);
+    const files = Object.values(y.grades).flat().reduce((a,b)=>a+b.files,0);
+    const hasSu = Object.values(y.grades).flat().some(e=>e.type==="수능");
+    const b = el("button","pick"+(S.year===y.year?" sel":""));
+    b.innerHTML = `<span class="tick">✓</span>
+      <span class="big">${y.year}년</span>
+      <span class="mid">${hasSu? (y.year+1)+"학년도 수능" : "학평"}</span>
+      <span class="meta">${cnt}회 · ${nf(files)}개 파일</span>`;
+    b.onclick = ()=>{ S.year=y.year; S.grade=null; S.month=null; renderYears(); renderGrades(); setStep(2); };
+    g.appendChild(b);
+  });
+}
+function renderGrades(){
+  const g = $("#gradeGrid"); g.innerHTML="";
+  const y = yearObj(S.year); if(!y) return;
+  ["고1","고2","고3"].forEach(gr=>{
+    const list = y.grades[gr]; if(!list) return;
+    const files = list.reduce((a,b)=>a+b.files,0);
+    const types = [...new Set(list.map(e=>e.type))];
+    const b = el("button","pick"+(S.grade===gr?" sel":""));
+    b.innerHTML = `<span class="tick">✓</span>
+      <span class="big">${gr}</span>
+      <span class="mid">${types.join("·")} ${list.length}회</span>
+      <span class="meta">${nf(files)}개 파일</span>`;
+    b.onclick = ()=>{ S.grade=gr; S.month=null; renderGrades(); renderMonths(); setStep(3); };
+    g.appendChild(b);
+  });
+  if(!g.children.length) g.innerHTML = `<div class="empty">이 해에는 해당 학년 시험이 없습니다.</div>`;
+}
+function renderMonths(){
+  const g = $("#monthGrid"); g.innerHTML="";
+  const y = yearObj(S.year); const list = (y && y.grades[S.grade]) || [];
+  list.forEach(e=>{
+    const b = el("button","pick");
+    b.innerHTML = `<span class="big">${e.month}월 <span class="tp ${e.type}">${e.type}</span></span>
+      <span class="mid">${dstr(e.date)} ${wd(e.date)}</span>
+      <span class="meta">${esc(e.provider||"")} · ${e.files}개 파일</span>
+      ${e.note?`<span class="meta" style="color:var(--warn)">${esc(e.note)}</span>`:""}`;
+    b.onclick = ()=> openExam(e.id);
+    g.appendChild(b);
+  });
+  if(!list.length) g.innerHTML = `<div class="empty">시행 기록이 없습니다.</div>`;
+}
+
+/* ---------- 4단계 ---------- */
+async function openExam(id){
+  const meta = examMeta(id); if(!meta) return;
+  S.year = meta.year; S.grade = meta.grade; S.month = meta.month;
+  area = "전체"; form = "홀수"; q = "";
+  await loadYear(S.year);
+  renderExam(id);
+  setStep(4);
+}
+function renderExam(id){
+  const e = examFull(id); const m = examMeta(id);
+  if(!e){ $("#examCard").innerHTML = `<div class="empty">시험 정보를 불러오지 못했습니다.</div>`; return; }
+  const cats = AREA_ORDER.filter(a=>e.entries.some(x=>x.a===a));
+  const fileKeys = Object.keys(FILE_LABEL).filter(k=>e.entries.some(x=>x[k]));
+  const hasForm = e.entries.some(x=>x.f);
+  const total = e.entries.length;
+
+  $("#examCard").innerHTML = `
+    <div class="examhead">
+      <div>
+        <span class="tp ${e.type}">${e.type}</span>
+        <h2>${esc(e.label)}</h2>
+        <div class="eh-meta">
+          <span><b>${dstr(e.date)}</b> ${wd(e.date)} 시행</span>
+          <span>${esc(e.provider||"")}</span>
+          <span>문항지 ${total}건 · 파일 ${nf(e.files)}개</span>
+        </div>
+        ${e.note? `<div class="note">ℹ️ ${esc(e.note)}</div>`:""}
+      </div>
+      <a class="mini" href="${e.source}" target="_blank" rel="noopener">공식 원문 보기 ↗</a>
+    </div>
+    <div style="height:14px"></div>
+    <div class="tabs" id="cats">
+      <button class="tab on" data-a="전체">전체 <span class="c">${total}</span></button>
+      ${cats.map(a=>{
+        const n = e.entries.filter(x=>x.a===a).length;
+        return `<button class="tab" data-a="${a}">${AREA_NAME[a]} <span class="c">${n}</span></button>`;
+      }).join("")}
+    </div>
+    <div class="formbar ${hasForm?"":"hidden"}" id="formbar">
+      <span style="font-size:11.5px;color:var(--ink3);font-weight:700">문형</span>
+      <button class="fb on" data-f="홀수">홀수형</button>
+      <button class="fb" data-f="짝수">짝수형</button>
+      <span style="font-size:11px;color:var(--ink3)">해설지는 홀수형만 제공됩니다</span>
+    </div>
+    <div class="listhead">
+      <div class="qbox"><span class="ic">🔍</span><input id="q" type="search" placeholder="과목 이름으로 찾기 (예: 미적분, 생활과 윤리)"></div>
+      <span class="count-txt" id="cnt"></span>
+    </div>
+    <div class="card" style="border-radius:14px;overflow:hidden"><div id="rows"></div></div>
+    <p class="hint" style="margin-top:11px">‘문제지’는 문제 PDF, ‘정답’은 정답표, ‘해설’은 해설 PDF입니다. 파일이 새 탭에서 열리면 공유·저장할 수 있습니다.</p>
+  `;
+
+  $("#cats").addEventListener("click", ev=>{
+    const b = ev.target.closest(".tab"); if(!b) return;
+    area = b.dataset.a;
+    document.querySelectorAll("#cats .tab").forEach(x=>x.classList.toggle("on", x===b));
+    renderRows();
+  });
+  $("#formbar").addEventListener("click", ev=>{
+    const b = ev.target.closest(".fb"); if(!b) return;
+    form = b.dataset.f;
+    document.querySelectorAll("#formbar .fb").forEach(x=>x.classList.toggle("on", x===b));
+    renderRows();
+  });
+  $("#q").addEventListener("input", ev=>{ q = ev.target.value.trim(); renderRows(); });
+  renderRows();
+}
+function renderRows(){
+  const id = `${S.year}-${S.grade}-${String(S.month).padStart(2,"0")}`;
+  const e = examFull(id); const rows = $("#rows"); if(!e||!rows) return;
+  const list = e.entries.filter(x=>{
+    if(area!=="전체" && x.a!==area) return false;
+    if(x.f && x.f!==form) return false;
+    if(q && !(x.s+" "+AREA_NAME[x.a]).toLowerCase().includes(q.toLowerCase())) return false;
+    return true;
+  });
+  $("#cnt").textContent = `${list.length}개 과목`;
+  if(!list.length){ rows.innerHTML = `<div class="empty">조건에 맞는 과목이 없습니다.</div>`; return; }
+  rows.innerHTML = list.map(x=>{
+    const btns = Object.keys(FILE_LABEL).filter(k=>k in x || (x.miss||[]).includes(k)).map(k=>{
+      if(!x[k]) return `<span class="dl off" title="원본에 이 파일이 없습니다">${FILE_ICON[k]} ${FILE_LABEL[k]} 없음</span>`;
+      return `<a class="dl ${k==="P"?"p":""}" href="${WD}${x[k]}" target="_blank" rel="noopener">${FILE_ICON[k]} ${FILE_LABEL[k]}</a>`;
+    }).join("");
+    return `<div class="row">
+      <div class="nmwrap"><span class="nm">${esc(x.s)}</span>
+        ${x.a!=="국어"&&x.a!=="수학"&&x.a!=="영어"&&x.a!=="한국사"?`<span class="areatag">${AREA_NAME[x.a]}</span>`:""}
+        ${x.f?`<span class="form ${x.f==="짝수"?"짝":""}">${x.f}형</span>`:""}
+      </div>
+      <div class="btns">${btns}</div>
+    </div>`;
+  }).join("");
+}
+
+/* ---------- 바로가기 ---------- */
+function renderQuick(){
+  const box = $("#quick"); box.innerHTML = "";
+  const all = [];
+  IDX.years.forEach(y=>{ for(const g in y.grades) y.grades[g].forEach(e=> all.push({...e, year:y.year, grade:g})); });
+  const latest = arr => arr.slice().sort((a,b)=> (b.year-a.year) || (b.month-a.month))[0];
+  const picks = [];
+  ["고1","고2","고3"].forEach(g=>{ const e = latest(all.filter(x=>x.grade===g)); if(e) picks.push(e); });
+  const su = latest(all.filter(x=>x.type==="수능"));
+  if(su && !picks.some(x=>x.id===su.id)) picks.push(su);
+  picks.slice(0,4).forEach(e=>{
+    const a = el("a","qa");
+    a.innerHTML = `<span class="tp ${e.type}">${e.type}</span> ${e.year}년 ${e.grade} ${e.month}월`;
+    a.href = `#${e.year}/${encodeURIComponent(e.grade)}/${e.month}`;
+    a.onclick = ev=>{ ev.preventDefault(); openExam(e.id); };
+    box.appendChild(a);
+  });
+}
+
+/* ---------- 해시 라우팅 ---------- */
+async function fromHash(){
+  const h = decodeURIComponent(location.hash.replace(/^#/,""));
+  if(!h){ setStep(1); return; }
+  const [y,g,mo] = h.split("/");
+  const yr = parseInt(y,10);
+  if(!IDX.years.some(v=>v.year===yr)){ setStep(1); return; }
+  S.year = yr; renderYears();
+  S.grade = null; S.month = null;
+  if(g && IDX.years.find(v=>v.year===yr).grades[g]){
+    S.grade = g; renderGrades();
+    if(mo){
+      const id = `${yr}-${g}-${String(parseInt(mo,10)).padStart(2,"0")}`;
+      if(examMeta(id)){ await openExam(id); return; }
+    }
+    renderMonths(); setStep(3); return;
+  }
+  renderGrades(); setStep(2);
+}
+window.addEventListener("hashchange", ()=>{ if(!hashLock){ hashLock=true; fromHash().finally(()=>hashLock=false); } });
+document.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>{
+  const n = +b.dataset.go;
+  if(n===1){ S.year=null;S.grade=null;S.month=null; renderYears(); }
+  if(n===2){ S.month=null; renderGrades(); }
+  if(n===3){ renderMonths(); }
+  setStep(n);
+});
+loadIndex().then(()=>fromHash()).catch(err=>{
+  document.querySelector("#yearGrid").innerHTML = `<div class="empty">데이터를 불러오지 못했습니다. 새로고침해 주세요.</div>`;
+  console.error(err);
+});
+</script>
+</body>
+</html>
